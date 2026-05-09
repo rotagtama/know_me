@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contacto - Portafolio personal">
+    <link rel="stylesheet" href="estilos/formulario_style.css">
+    <link rel="stylesheet" href="estilos/estructura.css">
+    <link rel="stylesheet" href="estilos/nav_stryle.css">
+    <link rel="icon" href="img/Favicon.png" type="image/x-icon">
+    <title>Contacto | Web Personal</title>
+</head>
+
+<body>
+
+    <!-- Barra de navegación -->
+    <nav id="barra-nav">
+        <a id="enlace-inicio" href="index.html">&lt;/&gt; Inicio</a>
+        <span id="titulo-pagina">// Contacto</span>
+    </nav>
+
+    <div id="contenedor-formulario">
+
+        <!-- Cabecera tipo terminal -->
+        <div id="cabecera-terminal">
+            <span class="punto-terminal" id="punto-rojo"></span>
+            <span class="punto-terminal" id="punto-amarillo"></span>
+            <span class="punto-terminal" id="punto-verde"></span>
+            <span id="texto-terminal">contacto@terminal ~ $</span>
+        </div>
+
+        <!-- Formulario -->
+        <form id="formulario-contacto" action="rotag0812@gmail.com" method="POST">
+
+            <div class="grupo-campo">
+                <label for="campo-nombre">Nombre</label>
+                <input type="text" id="campo-nombre" class="campo-entrada" placeholder="Introduce tu nombre..."
+                    required>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="campo-email">Email</label>
+                <input type="email" id="campo-email" class="campo-entrada" placeholder="tu@email.com" required>
+            </div>
+
+            <div class="grupo-campo">
+                <label for="campo-asunto">Asunto</label>
+                <input type="text" id="campo-asunto" class="campo-entrada" placeholder="Asunto del mensaje...">
+            </div>
+
+            <div class="grupo-campo">
+                <label for="campo-mensaje">Mensaje</label>
+                <textarea id="campo-mensaje" class="campo-entrada" placeholder="Escribe tu mensaje aquí..."
+                    required></textarea>
+            </div>
+
+            <button type="submit" id="boton-enviar">
+                [ Enviar mensaje ]
+            </button>
+
+        </form>
+
+        <p id="linea-estado">sistema listo — esperando entrada del usuario_</p>
+
+    </div>
+
+</body>
+
+</html>

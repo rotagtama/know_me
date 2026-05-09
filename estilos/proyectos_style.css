@@ -1,0 +1,283 @@
+/* Animación del borde con movimiento sutil para el reverso de las tarjetas */
+/* La encontre en el bendito uiverse */
+@keyframes borde-animado {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* estas son pequeñas lineas en el fondo de la imagen que se repiten llenando el contenedor */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px,
+            rgba(0, 255, 65, 0.015) 2px, rgba(0, 255, 65, 0.015) 4px);
+    pointer-events: none;
+    z-index: 9999;
+}
+
+#contenedor-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 350px));
+    /* aca se limita el ancho máximo de las tarjetas para mejorar el responsive que 
+    quedaba muy estirado */
+    gap: 2.5rem;
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    width: 100%;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+
+.tarjeta {
+    overflow: visible;
+    width: 100%;
+    height: 320px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.tarjeta-contenido {
+    width: 100%;
+    height: 100%;
+    /* Con trasnform style preserve-3d mantenemos el eje y en 3d para que gire y se vea el giro */
+    transform-style: preserve-3d;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.tarjeta:hover .tarjeta-contenido {
+    transform: rotateY(180deg);
+}
+
+
+.tarjeta-frente,
+.tarjeta-reverso {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #00ff4133;
+}
+
+
+.tarjeta-frente {
+    background: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+}
+
+.tarjeta-frente .imagen-proyecto {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 10px;
+}
+
+.logo-proyectos {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #00ff41;
+    text-shadow: 0 0 10px #00ff4155, 0 0 20px #00ff4133;
+    position: relative;
+}
+
+#proyecto-1 .logo-proyectos img {
+    width: 80%;
+    height: 80%;
+    position: absolute;
+    top: 10%;
+    left: 10%;
+
+}
+
+#proyecto-2 .logo-proyectos img {
+    width: 70%;
+    height: 70%;
+    position: absolute;
+    top: 10%;
+    left: 20%;
+}
+
+#proyecto-3 .logo-proyectos img {
+    width: 90%;
+    height: 90%;
+    position: absolute;
+    top: 3%;
+    left: 5%;
+
+}
+
+#proyecto-4 .logo-proyectos img {
+    width: 70%;
+    height: 70%;
+    position: absolute;
+    top: 10%;
+    left: 10%;
+}
+
+#proyecto-1 .logo-proyectos {
+    background: linear-gradient(135deg, #0a0a0a 0%, #001a00 50%, #003300 100%);
+}
+
+#proyecto-2 .logo-proyectos {
+    background: linear-gradient(135deg, #0a0a0a 0%, #001a1a 50%, #003333 100%);
+}
+
+#proyecto-3 .logo-proyectos {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 50%, #330033 100%);
+}
+
+#proyecto-4 .logo-proyectos {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a00 50%, #333300 100%);
+}
+
+/* Overlay con título en la imagen */
+.titulo-proyecto {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.9));
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.titulo-proyecto .etiqueta {
+    font-size: 0.7rem;
+    color: #00f0ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.titulo-proyecto .nombre-proyecto {
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 1rem;
+    color: white;
+    font-weight: bold;
+}
+
+/* cajita con el mensaje de "ver mas" */
+.indicador-flip {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 0.65rem;
+    color: #00ff4166;
+    border: 1px solid #00ff4133;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tarjeta-reverso {
+    transform: rotateY(180deg);
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Integracion del brillo en el borde del div con la descripcion del proyecto */
+.tarjeta-reverso::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: -1px;
+    right: -1px;
+    bottom: -1px;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #00ff41, #00f0ff, #00ff41);
+    background-size: 300% 300%;
+    animation: borde-animado 4s ease infinite;
+    z-index: -1;
+}
+
+.reverso-contenido {
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    background: #0a0a0a;
+    border-radius: 7px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+}
+
+.reverso-contenido .titulo-reverso {
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 1rem;
+    color: #00ff41;
+    font-weight: bold;
+    text-shadow: 0 0 8px #00ff4155;
+}
+
+.reverso-contenido .descripcion-proyecto {
+    font-size: 0.85rem;
+    color: white;
+    line-height: 1.5;
+}
+
+.reverso-contenido .tecnologias {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.reverso-contenido .tecnologia {
+    font-size: 0.65rem;
+    color: #00f0ff;
+    border: 1px solid #00f0ff33;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+a {
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    #contenedor-proyectos {
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        padding: 2rem 1rem;
+        gap: 1.5rem;
+    }
+
+    .tarjeta {
+        height: 300px;
+        max-width: 350px;
+        margin: 0 auto;
+    }
+}

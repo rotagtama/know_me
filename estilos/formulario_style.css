@@ -1,0 +1,174 @@
+/* Pagina de la que saque el estilo del formulario 
+https://uiverse.io/elements */
+
+
+#contenedor-formulario {
+    width: 100%;
+    max-width: 600px;
+    padding: 3rem 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* Cabecera tipo terminal */
+#cabecera-terminal {
+    background: #111111;
+    border: 1px solid #00ff4133;
+    border-bottom: none;
+    border-radius: 8px 8px 0 0;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+/* Aca los span se hacen circulares para simular los puntos de la terminal */
+.punto-terminal {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+#punto-rojo {
+    background: #ff5f57;
+}
+
+#punto-amarillo {
+    background: #ffbd2e;
+}
+
+#punto-verde {
+    background: #28c840;
+}
+
+#texto-terminal {
+    margin-left: 1rem;
+    color: #666;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+}
+
+/* Cuerpo del formulario */
+#formulario-contacto {
+    background: #0d0d0d;
+    border: 1px solid #00ff4133;
+    border-radius: 0 0 8px 8px;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.grupo-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.grupo-campo label {
+    color: #00f0ff;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* Aca con el before le pongo el simbolo de > como si fuera entrada de terminal */
+.grupo-campo label::before {
+    content: '> ';
+    color: #00ff41;
+}
+
+.campo-entrada {
+    background: #0a0a0a;
+    border: 1px solid #00ff4133;
+    border-radius: 4px;
+    padding: 0.8rem 1rem;
+    color: #00ff41;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+/* Con :Focus le agrego propiedades a los borde cuando se hace click para escribir */
+.campo-entrada:focus {
+    border-color: #00ff41;
+    box-shadow: 0 0 10px #00ff4133, inset 0 0 10px #00ff4111;
+}
+
+.campo-entrada::placeholder {
+    color: #333;
+    font-style: italic;
+}
+
+#campo-mensaje {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* Botón de envio */
+#boton-enviar {
+    padding: 1rem 2rem;
+    background: transparent;
+    border: 2px solid #00ff41;
+    color: #00ff41;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Esto prepara un pequeño efecto de brillo al pasar el mouse,
+le pongo un after escondido en left -100% y lo animo a que se desplace a la derecha */
+#boton-enviar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+            transparent,
+            rgba(0, 255, 65, 0.1),
+            transparent);
+    transition: left 0.5s ease;
+}
+
+/* Cuando se hace el hover en el mouse y por conscuente en el before, la barra se mueve a la posicion original del boton */
+#boton-enviar:hover::before {
+    left: 100%;
+}
+
+#boton-enviar:hover {
+    background: rgba(0, 255, 65, 0.08);
+    box-shadow: 0 0 20px #00ff4133, 0 0 40px #00ff4111, inset 0 0 20px #00ff4111;
+    color: #ffffff;
+    text-shadow: 0 0 10px #00ff4188;
+}
+
+/* Línea decorativa inferior */
+#linea-estado {
+    margin-top: 1rem;
+    padding: 0.5rem 0;
+    font-size: 0.7rem;
+    color: #333;
+    text-align: center;
+    border-top: 1px solid #00ff4111;
+}
+
+
+@media (max-width: 600px) {
+    #contenedor-formulario {
+        padding: 2rem 1rem;
+    }
+
+    #formulario-contacto {
+        padding: 1.5rem;
+    }
+}

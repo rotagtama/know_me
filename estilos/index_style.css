@@ -1,0 +1,561 @@
+/* Pagina de la que saque varios elementos para el estilo de esta pagina web
+https://uiverse.io/elements */
+
+/* Con la busqueda de elementos para decorar la pagina descubri los Keyfreames
+que basicamente entendi que controlan las animaciones de elementos en 3 estados:
+
+inicio: 0% 
+intermedio: 50%
+fin: 100%
+
+Es como si el valor 100% es a donde el elmento tiene que llegar en lo que dura la animacion, el 50% obvio
+refiriendose a la mitad del recorrido y asi con cada valor que se agregue del 1 al 100.
+Descubrir esto me abrio el mundo de posibilidades a la estetica de esta web, creo que con javascript
+seria mejor pero eso se lo dejo a Robinson de segundo.
+
+Con estos valores se puede jugar e implementar animaciones ocultando o modificando valores*/
+
+
+/* La mayoria de animaciones no son mias, las importe de la pagina de uiverse, pero una que otra 
+si la pude realizar por mi cuenta, en especial las principales del index.html*/
+
+/* Efecto de pulso para el brillo del circulo del perfil */
+@keyframes pulso-brillo {
+
+    /* En el estado inicial y final tiene colores apagados el booxShadow */
+    0%,
+    100% {
+        box-shadow: 0 0 10px #00ff4155, 0 0 20px #00ff4133, 0 0 40px #00ff4122;
+    }
+
+    /* en el estado intermedio adopta colores mas vivos y tamaño mas grande para hacer el efecto del pulso*/
+    50% {
+        box-shadow: 0 0 15px #00ff4177, 0 0 30px #00ff4155, 0 0 60px #00ff4133;
+    }
+}
+
+/* Rotación de los anillos decorativos */
+@keyframes girar-anillo {
+
+    /* El estado 0% es la posicion inicial del div circular que rodea mi foto */
+    0% {
+        transform: rotate(0deg);
+    }
+
+    /* el estado 100% es el giro completo que da el div sobre la foto */
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+/* Parpadeo del cursor tipo terminal */
+@keyframes parpadeo-cursor {
+
+    /* 0% y 100% es cuando el cursor es visible */
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    /* a mitad del camino el cursor se vuelve invisible */
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Esta es la animacion que mas dure tiempo en implementar
+la idea inicial es dar ese efecto de glitch / fallo en mi nombre, por lo que buscando info
+encontre que lo mejor era repicar como funciona este efecto en la vida real, donde los colores azul y rojo
+en un parpadeo muy rapido dan ese toque de fallo en la imagen a el ojo humano */
+
+/* Efecto glitch de interferencia en el texto */
+@keyframes glitch-texto {
+
+    /* en los estados iniciales y finales el nombre mantiene su brillo normal */
+    0%,
+    95%,
+    100% {
+        /* text-shadow es la propiedad que permite crear sombras o efectos en el texto */
+        text-shadow: 0 0 10px #00ff4188, 0 0 30px #00ff4144;
+    }
+
+    /* en una secuencia rapida de pocos segundos, en los estados casi finales, se agrega un text-shadow
+    con colores rojo y azul muy suaves y brillantes para simular el efecto de interferencia en la señal */
+    96% {
+        text-shadow: -2px 0 #ff0040, 2px 0 #00f0ff;
+    }
+
+    97% {
+        text-shadow: 2px 0 #ff0040, -2px 0 #00f0ff;
+    }
+
+    98% {
+        text-shadow: 0 0 10px #00ff4188, 0 0 30px #00ff4144;
+    }
+}
+
+/* Esta animacion es de la que mas me quedo satisfecho, le da un efecto brutal a la pagina,
+aqui cada div que se usa como particula de los estados binarios 1 y 0 se mueven desde abajo hacia arriba 
+"desapareciendo" de la pagina cuando llegan a los estados finales
+por lo que inician en el 100vh (100% del tamaño de la pantalla en altura)
+ y terminan en el -10vh que seria donde termina la pagina */
+
+/* Movimiento de partículas ascendentes en el fondo */
+@keyframes flotar-particula {
+    0% {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-10vh);
+        opacity: 0;
+    }
+}
+
+/* Este efecto lo saque de uiverse, pero lo modifique para que se adapte a la web
+aqui basicamente cada elemento de la caja de redes se mueve hacia arriba 
+para simular un efecto de que la caja de redes esta siendo levantada por algo */
+
+/* Deslizamiento de iconos desde arriba */
+@keyframes slide-in-top {
+    0% {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+#contenedor-principal {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    /* flex-direction hace que los elementos se muestren en columna */
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 1rem;
+    width: 100%;
+    max-width: 900px;
+}
+
+#seccion-perfil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2.5rem;
+    /* Flex wrap determina aca que todos los elementos se muesten en la misma fila o columna 
+    por la propiedad de flex-direction de su contenedor padre */
+    flex-wrap: wrap;
+}
+
+/* Foto circular */
+#foto-contenedor {
+    position: relative;
+    width: 100%;
+    max-width: 350px;
+    /* Aspect ratio es la relacion entre el ancho y el alto de un elemento
+    pone automaticamente los valores para que el circulo sea casi que perfecto 
+    en cualquier pantalla.
+    Lo encintre buscando para el responsive de mi foto*/
+    aspect-ratio: 1 / 1;
+}
+
+#foto-perfil {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 3px solid #00ff41;
+    box-shadow: 0 0 10px #00ff4155, 0 0 20px #00ff4133, 0 0 40px #00ff4122, inset 0 0 30px rgba(0, 255, 65, 0.1);
+
+    /* Aca es donde los keyframes hacen su magia, con animation se define que keyframe va a utilizar el elemento, 
+    el tiempo que tardara de llegar de 0% a 100% y cuanto se va a repetir
+    Un vaor especial en esta animacion en concreto es el ease-in-out, este valor dicta que la animacion comienza
+    lento, se pone rapida en el medio y vuelve a lento al final
+    */
+    animation: pulso-brillo 3s ease-in-out infinite;
+    background: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(2rem, 10vw, 4rem);
+    color: #00ff41;
+    text-shadow: 0 0 10px #00ff4155, 0 0 20px #00ff4133, 0 0 40px #00ff4122;
+    position: relative;
+    z-index: 2;
+}
+
+#foto-perfil img {
+    width: 85%;
+    height: 85%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Anillos giratorios */
+
+/* Aqui es donde descubri otro elemento muy bueno, el ::before y ::after, bassicamente
+son como elementos invisibles que se colocan antes y despues de un elemento, 
+por lo que permiten hacer decoraciones de bordes y asi, en este caso, se ponen para que el div de la foto 
+tenga 2 lineas moviendose alrededor de el y no choquen visualmente gracias a estan antes (before) y despues (after)
+de el */
+#foto-contenedor::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -6px;
+    /* Aqui se ocupa la funcion calc para que el ancho y el alto de los anillos sea 6px mayor
+    por cada lado para que encaje perfecto con el div de la foto */
+    width: calc(100% + 12px);
+    height: calc(100% + 12px);
+    border-radius: 50%;
+    border: 1px solid transparent;
+    border-top-color: #00ff41;
+    border-right-color: #00f0ff;
+    /* El valor interazante aqui es linear, dicta que la animacion no varia en velocidad */
+    animation: girar-anillo 4s linear infinite;
+    z-index: 1;
+}
+
+#foto-contenedor::after {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: -12px;
+    width: calc(100% + 24px);
+    height: calc(100% + 24px);
+    border-radius: 50%;
+    border: 1px solid transparent;
+    border-bottom-color: #00f0ff;
+    border-left-color: #00ff41;
+    animation: girar-anillo 6s linear infinite reverse;
+    z-index: 1;
+    opacity: 0.5;
+}
+
+.redes {
+    width: fit-content;
+    height: fit-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    gap: 15px;
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid #00ff41;
+    box-shadow: 0px 0px 15px rgba(0, 255, 65, 0.1);
+    border-radius: 8px;
+}
+
+/* Este bloque lo importe desde iuverse */
+.socialContainer {
+    width: 45px;
+    height: 45px;
+    background-color: #0a0a0a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+    position: relative;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+/* Colores de hover temáticos con cada red */
+.containerOne:hover {
+    background-color: #d62976;
+    /* Instagram */
+    border-color: #ffffff;
+    box-shadow: 0 0 15px #d62976;
+}
+
+.containerTwo:hover {
+    background-color: #7f9489;
+    /* GitHub */
+    border-color: #204a27;
+    box-shadow: 0 0 15px #ffffff;
+}
+
+.containerThree:hover {
+    background-color: #0072b1;
+    /* LinkedIn */
+    border-color: #ffffff;
+    box-shadow: 0 0 15px #d3efff;
+}
+
+.socialContainer:active {
+    transform: scale(0.9);
+}
+
+.socialImg {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    transition: all 0.3s ease;
+}
+
+.socialContainer:hover .socialImg {
+    filter: brightness(1) invert(0);
+    animation: slide-in-top 0.3s both;
+}
+
+#seccion-info {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Gap Hace que hayespacio entre cada elemento del contenedor */
+    gap: 0.8rem;
+}
+
+#nombre {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 2.8rem;
+    color: #00ff41;
+    text-shadow: 0 0 10px #00ff4188, 0 0 30px #00ff4144, 0 0 60px #00ff4122;
+    letter-spacing: 3px;
+    animation: glitch-texto 5s infinite;
+}
+
+#descripcion {
+    font-size: 1rem;
+    color: #c0c0c0;
+    max-width: 500px;
+    line-height: 1.6;
+    border-left: 2px solid #00ff41;
+    padding-left: 1rem;
+}
+
+/* Con este after le pongo un cursor animado al final de la descripcion */
+#descripcion::after {
+    content: '_';
+    color: #00ff41;
+    /* Aca la caracteristica especial es step-end, esta hace que la animacion salte de 0% a 100% directamente */
+    animation: parpadeo-cursor 1s step-end infinite;
+    font-weight: bold;
+}
+
+/* div de los botones */
+#seccion-navegacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.boton-nav {
+    width: 11em;
+    height: 3.5em;
+    border: 2px solid #00ff41;
+    background-color: transparent;
+    color: #00ff41;
+    transition: all 0.4s ease;
+    border-radius: 0.3em;
+    font-size: 15px;
+    font-weight: bold;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 8px #00ff4155;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Esta seccion configura el cambio en el hover de los botones que direccionan a las otras paginas */
+.boton-nav::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(transparent, rgba(0, 255, 65, 0.08), transparent);
+    transition: top 0.6s ease;
+}
+
+.boton-nav:hover::before {
+    top: 100%;
+}
+
+/* Aca se hace el cambio directo del boton */
+.boton-nav:hover {
+    background: rgba(0, 255, 65, 0.08);
+    box-shadow: 0 0 15px #00ff4133, 0 0 30px #00ff4111, inset 0 0 15px #00ff4111;
+    color: white;
+    text-shadow: 0 0 10px #00ff4188;
+    border-color: #00f0ff;
+}
+
+/* Aca configuro un pequeño simbolo simulando el de una terminal que se mostrara en el hover */
+.prefijo-terminal {
+    color: #00f0ff;
+    margin-right: 0.4em;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Cuando se hace hover en el boton, aparece el simbolo */
+.boton-nav:hover .prefijo-terminal {
+    opacity: 1;
+}
+
+#particulas-fondo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    /* Esta linea es para que al pasar el mouse no lea las particulas como un elemento 
+    que se pueda interactuar */
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* Modelado de la particula 1 y 0 con su animacion */
+.particula {
+    position: absolute;
+    width: auto;
+    height: auto;
+    background: none;
+    color: #00ff41;
+    font-family: 'Share Tech Mono', 'Courier New', monospace;
+    font-size: 12px;
+    border-radius: 0;
+    opacity: 1;
+    animation: flotar-particula 8s infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Para que cada particula tenga un posicionamiento y movimiento unico me estudie el nth-child,
+con este se busca un elemento de un contenedor por su posicion, como son 10 particulas, hay 10 hijos en el div
+.particulas-fondo y a cada una le aplico una posicion, delay y duracion de la animacion diferente al resto */
+.particula:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+    animation-duration: 7s;
+}
+
+.particula:nth-child(2) {
+    left: 20%;
+    animation-delay: 1s;
+    animation-duration: 9s;
+}
+
+.particula:nth-child(3) {
+    left: 30%;
+    animation-delay: 2s;
+    animation-duration: 6s;
+}
+
+.particula:nth-child(4) {
+    left: 40%;
+    animation-delay: 0.5s;
+    animation-duration: 8s;
+}
+
+.particula:nth-child(5) {
+    left: 50%;
+    animation-delay: 3s;
+    animation-duration: 10s;
+}
+
+.particula:nth-child(6) {
+    left: 60%;
+    animation-delay: 1.5s;
+    animation-duration: 7s;
+}
+
+.particula:nth-child(7) {
+    left: 70%;
+    animation-delay: 2.5s;
+    animation-duration: 9s;
+}
+
+.particula:nth-child(8) {
+    left: 80%;
+    animation-delay: 0.8s;
+    animation-duration: 6s;
+}
+
+.particula:nth-child(9) {
+    left: 90%;
+    animation-delay: 3.5s;
+    animation-duration: 11s;
+}
+
+.particula:nth-child(10) {
+    left: 15%;
+    animation-delay: 1.2s;
+    animation-duration: 8s;
+}
+
+/* Líneas decorativas en la pagina */
+#linea-izquierda,
+#linea-derecha {
+    position: fixed;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, #00ff41, transparent);
+    opacity: 0.1;
+    z-index: 0;
+}
+
+#linea-izquierda {
+    left: 5%;
+}
+
+#linea-derecha {
+    right: 5%;
+}
+
+/* Configuraciones de responsive usando las medidas rem aprendidas */
+@media (max-width: 650px) {
+    #seccion-perfil {
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    #foto-perfil,
+    #foto-contenedor {
+        width: min(250px, 70vw);
+        height: min(250px, 70vw);
+    }
+
+    #nombre {
+        font-size: 2rem;
+    }
+
+    .boton-nav {
+        width: 9em;
+        font-size: 13px;
+    }
+
+    .socialContainer {
+        width: 40px;
+        height: 40px;
+    }
+}

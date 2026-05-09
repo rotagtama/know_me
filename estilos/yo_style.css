@@ -1,0 +1,97 @@
+/* Import de una fuente mas seria para el tirulo grande de la pagina 
+desde google fonts */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&display=swap');
+
+/* Entrada suave del titulo grande desde la izquierda */
+@keyframes delizado {
+
+    /* inicia en una posicion mas a la izquierda y parcialmente invisible */
+    0% {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+
+    /* llega a la posicion original y se hace visible */
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.contenido-yo {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 3rem 5rem;
+    max-width: 1300px;
+    margin: 0 auto;
+}
+
+.seccion-titulo-principal {
+    flex: 1;
+    animation: delizado 0.8s ease-out;
+}
+
+.texto-gigante {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    /* Por temas de rensponsive aplique la funcion clamp que define un rango de valores
+    que puede tomar el texto segun el tamaño del viewport */
+    font-size: clamp(3rem, 10vw, 8rem);
+    color: #00ff41;
+    line-height: 0.9;
+    text-transform: uppercase;
+    text-align: left;
+    text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+}
+
+.seccion-descripcion-yo {
+    flex: 1;
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #c0c0c0;
+    max-width: 500px;
+}
+
+.seccion-descripcion-yo p {
+    border-left: 2px solid #00ff41;
+    padding-left: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.resaltado {
+    color: #00f0ff;
+}
+
+
+/* Responsive de 992px */
+@media (max-width: 992px) {
+    .contenido-yo {
+        gap: 2rem;
+    }
+
+    .texto-gigante {
+        font-size: 5rem;
+    }
+}
+
+/* Responsive de 576px */
+@media (max-width: 576px) {
+    .contenido-yo {
+        flex-direction: column;
+        gap: 3rem;
+        padding-top: 1rem;
+    }
+
+    .texto-gigante {
+        font-size: 3rem;
+        text-align: center;
+    }
+
+    .seccion-descripcion-yo {
+        max-width: 100%;
+        text-align: left;
+    }
+
+}
